@@ -60,7 +60,7 @@ kzn-web/
 │   ├── public/            # 共享 JS（i18n / selector / race-rows / yj-cache / yj-util / yj-cap / yj-edit-gate / bus / device / pedigree / editor …）
 │   └── scripts/           # 构建期工具（gen-font.mjs / gen-site-config.mjs / build-races-bundle.mjs / features.cjs）
 ├── dist/                  # 构建产物（gitignore，CI 现场构建）
-├── run_update.py          # 数据更新统一入口（10 种策略）
+├── run_update.py          # 数据更新统一入口（11 种策略）
 ├── run_full_test.py       # 从 0 全量自测
 ├── AGENTS.md              # AI 助手工作规则（硬性约定汇总）
 ├── LICENSE / NOTICE       # 代码许可（MIT）/ 数据与照片版权声明
@@ -126,8 +126,10 @@ python run_update.py <策略>
 | `--races` | 详情更新+判变 → 成绩增量 → 台账海外 → 合并（赛后日常） |
 | `--horse 1,2,3` | 只处理指定 id 的马 |
 | `--races-force` | 全部马重抓成绩页（覆盖式重建） |
-| `--day 20261020[,..]` | 按天快速更新（SP 结果页；可配 `--jra-only` 跳过地方） |
+| `--day 20261020[,..]` | 按天更新：SP 页当天落**速览**（只展示、不进统计）+ 旧速览转正式（db 记录整条替换，幂等）；可配 `--jra-only` / `--no-promote` / `--no-names` / `--from-db` |
 | `--day auto` | 漏赛日检测 + 快更：库内最新日付+1 逐日探测 netkeiba 到今天，赛日全扫（每日任务用这条，cron 延迟跨日不漏抓） |
+| `--promote [--days N]` | 只转正：把仍是 `速览: sp` 的记录抓一次成绩页 → merge **整条换成 db 记录**（平时由 `--day` 自动带上；`--fill` 为旧名仍可用） |
+| `--repair-course` | 补历史缺失的 `コース`：按 race_id 回源 SP 结果页回填（该列只有 SP 页有，db 成绩页恒空） |
 | `--check [--fix]` | 数据一致性校验（+ 自动补跑修复）；含「数据体检」（乱码/覆盖率骤降/字段整批为空） |
 | `--ledger` | 只拉台账海外并入（本站 `ledger.url` 空 = 未启用） |
 | `--video` | 视频回放：抓 B 站 UP 主清单 → `data/video-map.json`（本站 `mid` 空 = 关闭；只在本地跑） |
@@ -141,10 +143,15 @@ python run_update.py <策略>
 
 **日常三条线**（本仓启用 4 条 workflow，串联不抢文件）：`update-data` 每日 UTC 22:00 跑 `--ci`（有变化才 commit，末步 dispatch 部署）→ 串联 `status`（登録/抹消马簿）；`update-day` 每日北京 21:00 用 `--day auto` 漏赛日检测+快更（从库内最新日付+1 逐日探测到今天，赛日全扫；幂等，与全量互不覆盖）。视频回放未启用，**没有** `video-task`。
 
+手动触发 `update-day`（Actions → update-day → Run workflow）三个入参：`dates`（逗号分隔多天，留空 = auto）、`jra_only`、`min_age`。**`min_age` 是速览记录转正的等待天数**：留空 = 2 天（`日付 ≤ 今天−2`）；db 已收录时填 `1` 可提前一天把速览换成 db 记录。
+
+**风控体检（红但不拦）**：`update-data` / `update-day` 末步跑 `python scripts/run_health.py --fail --since "$RUN_START"`。命中红线（域级熔断，或抓取失败率 > 10%）就退出码 1 把 run 标红，但位置在「提交数据 / 触发部署」**之后** —— 数据照常落库。意义是「全绿但静默漏抓」比失败更难发现；代价是当天 `status` 不跑（它挂在 `workflow_run.conclusion == 'success'` 上）。
+
 **管线三条硬规矩**（动脚本前先看）：
 
 - `scripts/basic` 与 `scripts/races` **业务隔离**、共享逻辑下沉 `scripts/core` 中立层（中立层不出现管线概念）；`status` / `video` 是独立支线，不挂在 `--ci` 里。
 - **能离线就不联网**：`--print-urls`、`merge_*`、六个 verify 全部离线可跑；抓取一律经 `core/net.py`（按域限速 `DOMAIN_SLEEP`，别调低 —— 调低等于加速被封）。
+- **速览 ≠ 正式**（`速览: "sp"`）：速览记录只服务比赛记录列表，**不进任何派生**。改派生逻辑时统一用 `common.for_calc()` 或 `artifacts.records_of(calc=True)` 过滤，别在调用点自己写一份；db 版本到达后 `merge_races` **整条替换**（不做字段级混合），这是全库「只增不覆盖」的唯一例外。
 - **人工值只写人工表**：`data/basic.json` 是合并产物，手改会被下一轮 merge 覆盖。正确姿势 = 改 `data/manual_overrides.json`（马字段）/ `races_manual.json`（配图）/ `timeline_manual.json`（航迹线节点）→ 重跑对应 `merge_*`。
 
 **发版前 10 分钟**：`git status`（不该有 `dist/`）→ `cd front && npm run build`（「本站身份」段除 `domains` 空这一条预期 ⚠ 外无其他 ⚠）→ 六件套冒烟 → 肉眼过首页 / 基本信息 / 比赛记录 / 统计 / 日期统计，并把窗口拉窄到 768px 以下看抽屉。
@@ -159,6 +166,7 @@ python run_update.py <策略>
 | 访客数不涨 | 本仓 `site.domains` 为空 = 统计整体关闭（预期），要开就先填域名并在 GoatCounter 注册 |
 | 某匹马数据一直缺 | `python run_update.py --horse <id>` 定向跑；再看 `data/fetch_log.jsonl` 里该 host 的状态码 |
 | 最新比赛日期停在几天前 | `python run_update.py --day auto` 补扫漏掉的赛日；根因多为 GitHub cron 延迟跨日（2026-11-25 事故，auto 已兜住） |
+| 当天赛果有比赛但「统计/时间线/日期图」没算进去 | 正常：`--day` 先用 SP 页落的是**速览记录**（`速览: "sp"`，列表里有「速览」徽章），只展示、不进任何派生；db 成绩页收录后由 `--promote`（`--day` 每天自动带一次）**整条替换**成正式记录，此时才进统计 |
 | 全量跑到一半被掐断 | 日志出现 `✗ [步骤] 判为卡死（连续 1200s 无输出）` → 站点假死/请求挂住（看 `fetch_log.jsonl` 该 host 的状态码与 dur）；整轮退出是**有意的**：不完整缓存不许合并提交 |
 | 抓完发现马名乱码/整批空 | 先跑 `python scripts/smoke_fetch.py`（4~5 个请求，30 秒）判断是解码/跳转/结构哪一处变了；再看 `--check` 报告「数据体检」段 |
 | 删了旧图后老访客 404 | 缓存桶要 +1（`front/public/yj-cache.js` 的 `data-vN`） |
