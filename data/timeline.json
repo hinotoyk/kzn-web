@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-11-24T08:00:36",
+  "generated_at": "2026-12-02T15:17:23",
   "source": "basic.json + races/*.json + races_manual.json(比赛人工配图)",
   "stats": {
    "events": 83,
@@ -19,7 +19,7 @@
     "name": "ルーチェデラヴィタ",
     "cn": ""
    },
-   "photo": "",
+   "photo": "../data/photos/201909030405-1.webp",
    "tags": [
     {
      "cat": "gen",
@@ -48,7 +48,7 @@
     "name": "ビアンフェ",
     "cn": "不凡"
    },
-   "photo": "",
+   "photo": "../data/photos/201902020611-1.webp",
    "tags": [
     {
      "cat": "first",
