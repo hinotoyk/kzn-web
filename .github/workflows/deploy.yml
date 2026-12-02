@@ -66,12 +66,12 @@ jobs:
         with:
           path: ./
 
-      # deploy-pages 偶发「Fetching artifact metadata failed / No artifacts named
-      # github-pages found」——工件上传明明成功，是 Actions API 拉取元数据的瞬时故障
-      # （2026-11-23 yunji/kzn/rc 同款：构建/上传全绿、Deploy 0 秒失败）。
+      # deploy-pages 偶发「Fetching artifact metadata failed / No artifacts named github-pages
+      # found」——工件上传明明成功，是 Actions API 拉取元数据的瞬时故障（2026-11-23 两次 edit 提交
+      # cbf22bf/11bdf75 同款：构建/上传全绿、Deploy 0 秒失败；官方建议稍后 re-run）。
       # 兜底：continue-on-error 让本步失败不终结 job，同 job 内等 15s 后重试，最多 3 次。
-      # （不能用独立 job 重试：实测同 run 第二个声明 github-pages environment 的 job
-      #  调度即失败，runner 未分配 —— Pages 环境瞬态锁定所致。yunji 已实战验证。）
+      # （不能用独立 job 重试：实测同 run 第二个声明 github-pages environment 的 job 调度即失败，
+      #  runner 未分配、0 步骤 —— Pages 环境瞬态锁定所致。）
       - name: Deploy
         id: deployment
         continue-on-error: true
