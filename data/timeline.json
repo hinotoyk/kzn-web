@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-03T09:44:55",
+  "generated_at": "2026-12-03T14:50:49",
   "source": "basic.json + races/*.json + races_manual.json(比赛人工配图)",
   "stats": {
    "events": 83,
@@ -2204,7 +2204,7 @@
    "horse": {
     "id": 634,
     "name": "ダブルハートボンド",
-    "cn": "双心绊"
+    "cn": "两心印"
    },
    "photo": "",
    "tags": [
@@ -2273,7 +2273,7 @@
    "horse": {
     "id": 634,
     "name": "ダブルハートボンド",
-    "cn": "双心绊"
+    "cn": "两心印"
    },
    "photo": "",
    "tags": [
