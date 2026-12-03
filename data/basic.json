@@ -1,7 +1,7 @@
 {
  "_meta": {
   "schema": "basic/v1",
-  "updated": "2026-12-02 19:23:51",
+  "updated": "2026-12-03 09:44:54",
   "count": 1221
  },
  "horses": [
@@ -39060,7 +39060,9 @@
     "Jpn": 0
    },
    "セリ取引価格": "-",
-   "photo": "",
+   "photo": [
+    "data/photos/747-1.webp"
+   ],
    "races_file": "data/races/747.json",
    "pedigree_file": "data/pedigree/747.json"
   },

@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-02T15:17:23",
+  "generated_at": "2026-12-03T09:44:55",
   "source": "basic.json + races/*.json + races_manual.json(比赛人工配图)",
   "stats": {
    "events": 83,
@@ -1791,7 +1791,7 @@
     "name": "サトノシャイニング",
     "cn": "里见照耀"
    },
-   "photo": "",
+   "photo": "../data/photos/747-1.webp",
    "tags": [
     {
      "cat": "graded",
