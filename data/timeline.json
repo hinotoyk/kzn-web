@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-03T14:50:49",
+  "generated_at": "2026-12-03T16:21:04",
   "source": "basic.json + races/*.json + races_manual.json(比赛人工配图)",
   "stats": {
    "events": 83,
@@ -87,7 +87,7 @@
     "name": "ルーチェデラヴィタ",
     "cn": ""
    },
-   "photo": "",
+   "photo": "../data/photos/201901010510-1.jpg",
    "tags": [
     {
      "cat": "first",
@@ -116,7 +116,7 @@
     "name": "キメラヴェリテ",
     "cn": "真理狂想"
    },
-   "photo": "",
+   "photo": "../data/photos/201930103111-1.webp",
    "tags": [
     {
      "cat": "first",
@@ -149,7 +149,7 @@
     "name": "クリスタルブラック",
     "cn": "黑水晶"
    },
-   "photo": "",
+   "photo": "../data/photos/202006010711-1.webp",
    "tags": [
     {
      "cat": "graded",
@@ -181,7 +181,7 @@
     "name": "マルターズディオサ",
     "cn": "马国女神"
    },
-   "photo": "",
+   "photo": "../data/photos/202009010311-1.webp",
    "tags": [
     {
      "cat": "first",
@@ -214,7 +214,7 @@
     "name": "アブレイズ",
     "cn": "倾城猛火"
    },
-   "photo": "",
+   "photo": "../data/photos/202006020711-1.webp",
    "tags": [
     {
      "cat": "graded",
@@ -312,7 +312,7 @@
     "name": "マルターズディオサ",
     "cn": "马国女神"
    },
-   "photo": "",
+   "photo": "../data/photos/202006040111-1.webp",
    "tags": [
     {
      "cat": "graded",
