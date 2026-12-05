@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-05T14:03:56",
+  "generated_at": "2026-12-05T14:26:07",
   "source": "basic.json + races/*.json + races_manual.json(比赛人工配图)",
   "stats": {
    "events": 83,
@@ -2829,7 +2829,7 @@
     "name": "モンローウォーク",
     "cn": "绝色飞步"
    },
-   "photo": "",
+   "photo": "../data/photos/202609040411-1.webp",
    "tags": [
     {
      "cat": "graded",
@@ -2899,7 +2899,7 @@
     "name": "モンローウォーク",
     "cn": "绝色飞步"
    },
-   "photo": "",
+   "photo": "../data/photos/202608040711-1.webp",
    "tags": [
     {
      "cat": "graded",
