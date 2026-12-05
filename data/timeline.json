@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-05T17:01:01",
+  "generated_at": "2026-12-05T17:38:19",
   "source": "basic.json + races/*.json + races_manual.json(比赛人工配图)",
   "stats": {
    "events": 83,
@@ -2442,7 +2442,7 @@
     "name": "パントルナイーフ",
     "cn": "素朴派"
    },
-   "photo": "",
+   "photo": "../data/photos/202505050611-1.webp",
    "tags": [
     {
      "cat": "graded",
@@ -2552,7 +2552,7 @@
     "name": "ドリームコア",
     "cn": "梦之最"
    },
-   "photo": "",
+   "photo": "../data/photos/202605010511-1.jpg",
    "tags": [
     {
      "cat": "graded",
@@ -2587,7 +2587,7 @@
     "name": "ジューンテイク",
     "cn": "六月豪取"
    },
-   "photo": "",
+   "photo": "../data/photos/202608020611-1.webp",
    "tags": [
     {
      "cat": "graded",
@@ -2622,7 +2622,7 @@
     "name": "スティンガーグラス",
     "cn": "杯进酒"
    },
-   "photo": "",
+   "photo": "../data/photos/202605010711-1.webp",
    "tags": [
     {
      "cat": "graded",
@@ -2657,7 +2657,7 @@
     "name": "アウダーシア",
     "cn": "胆大"
    },
-   "photo": "",
+   "photo": "../data/photos/202606020611-1.webp",
    "tags": [
     {
      "cat": "graded",
