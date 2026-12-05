@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-05T03:07:50",
+  "generated_at": "2026-12-05T14:03:56",
   "source": "basic.json + races/*.json + races_manual.json(比赛人工配图)",
   "stats": {
    "events": 83,
@@ -414,7 +414,7 @@
     "name": "ソングライン",
     "cn": "前人足迹"
    },
-   "photo": "",
+   "photo": "../data/photos/202107010510-1.jpg",
    "tags": [
     {
      "cat": "first",
@@ -693,7 +693,7 @@
     "name": "ソングライン",
     "cn": "前人足迹"
    },
-   "photo": "",
+   "photo": "../data/photos/202105040511-1.webp",
    "tags": [
     {
      "cat": "graded",
@@ -922,7 +922,7 @@
     "name": "ソングライン",
     "cn": "前人足迹"
    },
-   "photo": "",
+   "photo": "../data/photos/202205030211-1.webp",
    "tags": [
     {
      "cat": "graded",
@@ -1024,7 +1024,7 @@
     "name": "バスラットレオン",
     "cn": "猛狮阔步"
    },
-   "photo": "",
+   "photo": "../data/photos/2023P0a00204-1.webp",
    "tags": [
     {
      "cat": "graded",
@@ -1133,7 +1133,7 @@
     "name": "ソングライン",
     "cn": "前人足迹"
    },
-   "photo": "",
+   "photo": "../data/photos/202305020811-1.webp",
    "tags": [
     {
      "cat": "graded",
@@ -1168,7 +1168,7 @@
     "name": "ソングライン",
     "cn": "前人足迹"
    },
-   "photo": "",
+   "photo": "../data/photos/202305030211-1.webp",
    "tags": [
     {
      "cat": "graded",
