@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-05T14:26:07",
+  "generated_at": "2026-12-05T14:28:08",
   "source": "basic.json + races/*.json + races_manual.json(比赛人工配图)",
   "stats": {
    "events": 83,
@@ -2864,7 +2864,7 @@
     "name": "メイショウゲキリン",
     "cn": "名将冲冠"
    },
-   "photo": "",
+   "photo": "../data/photos/202606040611-1.webp",
    "tags": [
     {
      "cat": "graded",
