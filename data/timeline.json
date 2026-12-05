@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-05T02:08:27",
+  "generated_at": "2026-12-05T03:07:50",
   "source": "basic.json + races/*.json + races_manual.json(比赛人工配图)",
   "stats": {
    "events": 83,
@@ -2407,7 +2407,7 @@
     "name": "ダブルハートボンド",
     "cn": "两心印"
    },
-   "photo": "",
+   "photo": "../data/photos/634-1.webp",
    "tags": [
     {
      "cat": "graded",
@@ -2482,7 +2482,7 @@
     "name": "ダブルハートボンド",
     "cn": "两心印"
    },
-   "photo": "",
+   "photo": "../data/photos/634-1.webp",
    "tags": [
     {
      "cat": "graded",

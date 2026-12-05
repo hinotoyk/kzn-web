@@ -1,7 +1,7 @@
 {
  "_meta": {
   "schema": "basic/v1",
-  "updated": "2026-12-05 02:08:26",
+  "updated": "2026-12-05 03:07:50",
   "count": 1221
  },
  "horses": [
@@ -33160,7 +33160,9 @@
     "Jpn": "542.5万円"
    },
    "セリ取引価格": "-",
-   "photo": "",
+   "photo": [
+    "data/photos/634-1.webp"
+   ],
    "races_file": "data/races/634.json",
    "pedigree_file": "data/pedigree/634.json"
   },
