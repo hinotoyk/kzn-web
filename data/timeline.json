@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-05T14:28:08",
+  "generated_at": "2026-12-05T17:01:01",
   "source": "basic.json + races/*.json + races_manual.json(比赛人工配图)",
   "stats": {
    "events": 83,
@@ -2482,7 +2482,7 @@
     "name": "ダブルハートボンド",
     "cn": "两心印"
    },
-   "photo": "../data/photos/634-1.webp",
+   "photo": "../data/photos/202507050211-1.webp",
    "tags": [
     {
      "cat": "graded",
@@ -2692,7 +2692,7 @@
     "name": "アイサンサン",
     "cn": "爱心灿灿"
    },
-   "photo": "",
+   "photo": "../data/photos/202607010411-1.webp",
    "tags": [
     {
      "cat": "graded",
@@ -2727,7 +2727,7 @@
     "name": "カゼノランナー",
     "cn": ""
    },
-   "photo": "../data/photos/569-1.webp",
+   "photo": "../data/photos/202645040811-1.webp",
    "tags": [
     {
      "cat": "graded",
@@ -2762,7 +2762,7 @@
     "name": "シックスペンス",
     "cn": "幸运银币"
    },
-   "photo": "",
+   "photo": "../data/photos/202605030211-1.webp",
    "tags": [
     {
      "cat": "graded",
@@ -2797,7 +2797,7 @@
     "name": "ブレイクアウェイ",
     "cn": ""
    },
-   "photo": "",
+   "photo": "../data/photos/202607020102-1.webp",
    "tags": [
     {
      "cat": "gen",
