@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-06T08:14:47",
+  "generated_at": "2026-12-06T08:24:47",
   "source": "basic.json + races/*.json + races_manual.json(比赛人工配图)",
   "stats": {
    "events": 83,
@@ -2093,7 +2093,7 @@
     "name": "レーゼドラマ",
     "cn": "戏剧秘本"
    },
-   "photo": "",
+   "photo": "../data/photos/202506020711-1.webp",
    "tags": [
     {
      "cat": "graded",
@@ -2128,7 +2128,7 @@
     "name": "ナチュラルライズ",
     "cn": ""
    },
-   "photo": "",
+   "photo": "../data/photos/202544032611-1.webp",
    "tags": [
     {
      "cat": "graded",
