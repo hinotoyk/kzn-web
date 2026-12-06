@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-06T08:24:47",
+  "generated_at": "2026-12-06T08:35:03",
   "source": "basic.json + races/*.json + races_manual.json(比赛人工配图)",
   "stats": {
    "events": 83,
@@ -1672,7 +1672,7 @@
     "name": "サンライズジパング",
     "cn": "旭日和国"
    },
-   "photo": "",
+   "photo": "../data/photos/202435090310-1.webp",
    "tags": [
     {
      "cat": "first",
@@ -1848,7 +1848,7 @@
     "name": "サンライズジパング",
     "cn": "旭日和国"
    },
-   "photo": "",
+   "photo": "../data/photos/202408060211-1.webp",
    "tags": [
     {
      "cat": "graded",
@@ -2126,7 +2126,7 @@
    "horse": {
     "id": 777,
     "name": "ナチュラルライズ",
-    "cn": ""
+    "cn": "自然上升"
    },
    "photo": "../data/photos/202544032611-1.webp",
    "tags": [
@@ -2161,7 +2161,7 @@
    "horse": {
     "id": 777,
     "name": "ナチュラルライズ",
-    "cn": ""
+    "cn": "自然上升"
    },
    "photo": "../data/photos/202544042911-1.webp",
    "tags": [
@@ -2199,7 +2199,7 @@
     "name": "サンライズジパング",
     "cn": "旭日和国"
    },
-   "photo": "",
+   "photo": "../data/photos/202548050611-1.webp",
    "tags": [
     {
      "cat": "graded",
@@ -2232,7 +2232,7 @@
    "horse": {
     "id": 777,
     "name": "ナチュラルライズ",
-    "cn": ""
+    "cn": "自然上升"
    },
    "photo": "../data/photos/202544061111-1.webp",
    "tags": [
