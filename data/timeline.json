@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-06T05:26:42",
+  "generated_at": "2026-12-06T08:14:47",
   "source": "basic.json + races/*.json + races_manual.json(比赛人工配图)",
   "stats": {
    "events": 83,
@@ -2163,7 +2163,7 @@
     "name": "ナチュラルライズ",
     "cn": ""
    },
-   "photo": "",
+   "photo": "../data/photos/202544042911-1.webp",
    "tags": [
     {
      "cat": "first",
@@ -2234,7 +2234,7 @@
     "name": "ナチュラルライズ",
     "cn": ""
    },
-   "photo": "",
+   "photo": "../data/photos/202544061111-1.webp",
    "tags": [
     {
      "cat": "graded",
@@ -2269,7 +2269,7 @@
     "name": "マイオウンウェイ",
     "cn": ""
    },
-   "photo": "",
+   "photo": "../data/photos/202509030305-1.webp",
    "tags": [
     {
      "cat": "gen",
@@ -2301,7 +2301,7 @@
     "name": "インプレス",
     "cn": "打动人心"
    },
-   "photo": "",
+   "photo": "../data/photos/202504020709-1.webp",
    "tags": [
     {
      "cat": "first",
