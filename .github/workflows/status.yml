@@ -38,7 +38,10 @@ jobs:
     # 只增不减），在半份数据上跑一轮的代价远小于静默不跑。
     if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion != 'cancelled' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 20     # 全程 ~110 请求 × 1.5s 限速 ≈ 3 分钟，留足余量
+    # 2026-12-07 由 20 上调：本仓 1221 匹马，本地实测整轮约 22 分钟（yunji 277 匹约 2.4 分钟，
+    # 原注释「~110 请求 ≈ 3 分钟」是照抄 yunji 的，与本仓量级不符）。解耦后本任务每天都会真跑，
+    # 20 分钟会在 CI 上被砍（还要加 checkout + pip 时间）。
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
 
