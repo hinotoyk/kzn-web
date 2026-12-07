@@ -145,7 +145,7 @@ python run_update.py <策略>
 
 手动触发 `update-day`（Actions → update-day → Run workflow）三个入参：`dates`（逗号分隔多天，留空 = auto）、`jra_only`、`min_age`。**`min_age` 是速览记录转正的等待天数**：留空 = 2 天（`日付 ≤ 今天−2`）；db 已收录时填 `1` 可提前一天把速览换成 db 记录。
 
-**风控体检（红但不拦）**：`update-data` / `update-day` 末步跑 `python scripts/run_health.py --fail --since "$RUN_START"`。命中红线（域级熔断，或抓取失败率 > 10%）就退出码 1 把 run 标红，但位置在「提交数据 / 触发部署」**之后** —— 数据照常落库。意义是「全绿但静默漏抓」比失败更难发现；代价是当天 `status` 不跑（它挂在 `workflow_run.conclusion == 'success'` 上）。
+**风控体检（红但不拦）**：`update-data` / `update-day` 末步跑 `python scripts/run_health.py --fail --since "$RUN_START"`。命中红线（域级熔断，或抓取失败率 > 10%）就退出码 1 把 run 标红，但位置在「提交数据 / 触发部署」**之后** —— 数据照常落库。意义是「全绿但静默漏抓」比失败更难发现。**连带效应已解除（2026-12-07）**：`status` 原挂在 `workflow_run.conclusion == 'success'` 上，红一次当天就不跑（studbook.jp 对 CI 出口 IP 长期 403 → 每天必红 → 连停 4 天），现改为「跑完就跑、只排除取消」（`!= 'cancelled'`）。
 
 **管线三条硬规矩**（动脚本前先看）：
 
