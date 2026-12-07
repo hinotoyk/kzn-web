@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-06T14:50:06",
+  "generated_at": "2026-12-07T15:08:12",
   "source": "basic.json + races/*.json + races_manual.json(比赛人工配图)",
   "stats": {
    "events": 83,
@@ -1305,7 +1305,7 @@
     "name": "クイーンズウォーク",
     "cn": "皇后径"
    },
-   "photo": "",
+   "photo": "../data/photos/202405010511-1.webp",
    "tags": [
     {
      "cat": "graded",
@@ -1708,7 +1708,7 @@
     "name": "クイーンズウォーク",
     "cn": "皇后径"
    },
-   "photo": "",
+   "photo": "../data/photos/202407030411-1.webp",
    "tags": [
     {
      "cat": "graded",
@@ -2058,7 +2058,7 @@
     "name": "クイーンズウォーク",
     "cn": "皇后径"
    },
-   "photo": "",
+   "photo": "../data/photos/202507020211-1.webp",
    "tags": [
     {
      "cat": "graded",
