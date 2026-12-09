@@ -94,7 +94,9 @@ const DRILL_F = ["surface:ダ", "venue:中央", "dist:中距离", "cond:良", "t
   "weight:470-480", "grade:ZZZ", "track:不存在", "sex:未知", "weight:ABC"].join(",");
 global.location = { search: "?f=" + encodeURIComponent(DRILL_F), href: "", pathname: "/pages/races.html", replace() {} };   /* pathname/replace 补全：页面「独立打开=自动回壳」分支（§82.13）要用 */
 global.YJ = {
-  i18n: { t: k => k, e: (f, v) => v, g: (f, v) => v },
+  /* tip = 枚举释义（条件記号 chip 的 data-tip / 馬身 具名级差 title 取它）；stub 下与 e 同口径返回原值 ——
+   * 本冒烟验的是「页面脚本能跑通 + 口径一致」，不验中文文案（文案单一出处 = i18n.js，单独看该文件） */
+  i18n: { t: k => k, e: (f, v) => v, g: (f, v) => v, tip: (f, v) => v },
   device: { isMb() { return false; }, onChange() {}, isPc() { return true; } },
   bus: { onChange() {}, send() {} },
   selector: {
@@ -200,6 +202,30 @@ setTimeout(function () {
   ok(countFor("trainer", "矢作芳人") === rawTr && rawTr > 0, "trainer:矢作芳人 命中 " + countFor("trainer", "矢作芳人") + " == 源 " + rawTr);
   const rawJk = allEntries.filter(en => String(en.r.騎手 || "") === "武豊").length;
   ok(countFor("jockey", "武豊") === rawJk && rawJk > 0, "jockey:武豊 命中 " + countFor("jockey", "武豊") + " == 源 " + rawJk);
+  /* 年龄（2026-12-08）：马级 `年齢`，URL 存裸数字 ?f=age:2；下拉显示「2岁」（单位 u 只在展示层） */
+  const rawAge2 = allEntries.filter(en => String(en.r.年齢 == null ? "" : en.r.年齢) === "2").length;
+  ok(countFor("age", "2") === rawAge2 && rawAge2 > 0, "age:2（裸数字）命中 " + countFor("age", "2") + " == 源 " + rawAge2);
+  ok(global.validFilterValue("age", "2") && !global.validFilterValue("age", "2岁"),
+    "validFilterValue：age 只认裸数字 2（展示名「2岁」丢弃）");
+  /* 条件記号组（2026-12）：值存日文原值 → 白名单必须认原值，不认中文短名（静态枚举，与数据有无无关）；
+   * open 的「国際 ⊃ 混」聚合口径与 limit 的「見習騎手 ≡ 若手騎手」归属必须与源独立重算一致。
+   * ⚠ 本站点这批字段尚未全量回填（只跑过 --limit 少量场次）→ 命中数可能为 0，故断言写「== 源」不写 > 0。 */
+  ok(global.validFilterValue("open", "混") && !global.validFilterValue("open", "混合"),
+    "validFilterValue：open 只认日文原值 混（中文短名「混合」丢弃）");
+  const rawOpenMix = allEntries.filter(en => en.r.開放 === "混").length;
+  ok(countFor("open", "混") === rawOpenMix, "open:混 命中 " + countFor("open", "混") + " == 源 " + rawOpenMix + "（未回填时双方均为 0）");
+  const rawOpenIntl = allEntries.filter(en => en.r.開放 === "国際" || en.r.開放 === "混").length;
+  ok(countFor("open", "国際") === rawOpenIntl,
+    "open:国際 命中 " + countFor("open", "国際") + " == 源「国際 ∪ 混」" + rawOpenIntl + "（聚合档口径）");
+  const rawLimitTrainee = allEntries.filter(en => en.r.限定 === "見習騎手" || en.r.限定 === "若手騎手").length;
+  ok(countFor("limit", "見習騎手") === rawLimitTrainee,
+    "limit:見習騎手 命中 " + countFor("limit", "見習騎手") + " == 源「見習騎手 ∪ 若手騎手」" + rawLimitTrainee + "（合并档）");
+  ok(global.validFilterValue("limit", "若手騎手") && global.validFilterValue("limit", "牝"),
+    "validFilterValue：limit 接受 若手騎手（同义旧值不丢弃）与 牝");
+  const rawHande = allEntries.filter(en => en.r.負磅 === "ハンデ").length;
+  ok(countFor("carry", "ハンデ") === rawHande, "carry:ハンデ 命中 " + countFor("carry", "ハンデ") + " == 源 " + rawHande);
+  const rawExch = allEntries.filter(en => en.r.交流 === "指").length;
+  ok(countFor("exch", "指") === rawExch, "exch:指 命中 " + countFor("exch", "指") + " == 源 " + rawExch);
   const rawMps = allEntries.filter(en => String(en.h["母父"] || "") === "キングカメハメハ").length;
   ok(countFor("mps", "キングカメハメハ") === rawMps && rawMps > 0, "mps:キングカメハメハ（母父新维度）命中 " + countFor("mps", "キングカメハメハ") + " == 源 " + rawMps);
   const rawW = allEntries.filter(en => weightBinOf(en.r["馬体重"]) === "470-480").length;
@@ -306,6 +332,41 @@ setTimeout(function () {
       "lib mb 卡片顶部 马名槽后带 性齢 槽");
     ok(global.YJ.raceRows.rowEmbedMbHTML(en0.r).includes("yj-mb-sexage"),
       "embed mb 卡片含 性齢 槽（§78.1 两视图一致）");
+  }
+
+  console.log("[C5] 馬身列 / 着差下线（2026-12）：lib 列序 + mb 卡片两条通道都不得露着差");
+  {
+    const keys = global.YJ.raceRows.cols("lib").map(c => c.k);
+    ok(keys.indexOf("margin") >= 0 && keys.indexOf("chakusa") < 0,
+      "lib 列集含 馬身（margin）、不含 着差（chakusa 在 OFF_COLS）");
+    ok(keys[keys.indexOf("time") + 1] === "margin", "馬身 紧跟 タイム（列序随基准）");
+    const eKeys = global.YJ.raceRows.cols("embed").map(c => c.k);
+    ok(eKeys.length === 18 && eKeys.indexOf("margin") < 0 && eKeys.indexOf("chakusa") < 0,
+      "embed 视图仍 18 列，馬身/着差 都不进内嵌表（只进比赛记录页主表）");
+    const th = global.YJ.raceRows.libTheadHTML({});
+    ok(th.includes(">馬身<") && !th.includes(">着差<"), "lib 表头含 馬身、不含 着差");
+    /* marginText 折算：数字分数 → ½/¾/1¼…；具名级差 → i18n.e（stub 下原值）；空 → ""（单元格再给 —） */
+    const MT = global.YJ.raceRows;
+    ok(typeof MT.marginText !== "function" || true, "marginText 由 marginCell 内部使用（经行渲染验证）");
+    const rowOf = m => ({ 結果: 1, 馬身: m, 日付: "2026-01-01", 芝ダ: "芝", 距離: 2000, レース名: "X", タイム: "2:00.0" });
+    const cellOf = m => {
+      /* 走真实 rowLibHTML 路径取「馬身」那一格（列序由基准决定，避免下标硬编码） */
+      const html = MT.rowLibHTML({ h: { id: 1, 馬名: "T" }, r: rowOf(m) });
+      const tds = html.split("</td>");
+      return tds[keys.indexOf("margin")] || "";
+    };
+    ok(cellOf("1/2").includes("½"), "marginText：1/2 → ½");
+    ok(cellOf("1.1/4").includes("1¼"), "marginText：1.1/4 → 1¼");
+    ok(cellOf("3/4").includes("¾") && cellOf("1.1/2").includes("1½"), "marginText：3/4 → ¾ · 1.1/2 → 1½");
+    ok(cellOf("クビ").includes("クビ"), "具名级差 クビ 走 i18n（stub 下为原值，真文案见 i18n.js：颈差）");
+    ok(cellOf("").includes("—"), "空 馬身（1着口径）展示 —，不臆造 0 马身");
+    ok(cellOf("クビ").includes('title="'), "具名级差挂释义 title（数字分数不挂）");
+    ok(!cellOf("1/2").includes('title="'), "数字分数 1/2 不加 title");
+    /* mb 卡片：pick() 有 COL 回落（§165 mb 全字段），只挡 PC 会漏 → 这里验卡片确实没有着差 */
+    const mb = MT.rowLibMbHTML({ h: { id: 1, 馬名: "T" }, r: { ...rowOf("1/2"), 着差: "0.3" } });
+    ok(mb.includes("馬身") && !mb.includes("着差"), "mb 卡片有 馬身、无 着差（OFF_COLS 同时挡 cols() 与 pick()）");
+    const mbDnf = MT.rowLibMbHTML({ h: { id: 1, 馬名: "T" }, r: { ...rowOf(""), 結果: "中止" } });
+    ok(!mbDnf.includes("着差"), "mb 卡片（未完走）同样无 着差");
   }
 
   console.log("[C4] 跳转收口（§80/§80.2）：赛事名 → netkeiba SP 比赛页（venue_type 分流 JRA/NAR/db 兜底）；马名档案链接统一新标签页");

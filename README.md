@@ -129,7 +129,13 @@ python run_update.py <策略>
 | `--day 20261020[,..]` | 按天更新：SP 页当天落**速览**（只展示、不进统计）+ 旧速览转正式（db 记录整条替换，幂等）；可配 `--jra-only` / `--no-promote` / `--no-names` / `--from-db` |
 | `--day auto` | 漏赛日检测 + 快更：库内最新日付+1 逐日探测 netkeiba 到今天，赛日全扫（每日任务用这条，cron 延迟跨日不漏抓） |
 | `--promote [--days N]` | 只转正：把仍是 `速览: sp` 的记录抓一次成绩页 → merge **整条换成 db 记录**（平时由 `--day` 自动带上；`--fill` 为旧名仍可用） |
-| `--repair-course` | 补历史缺失的 `コース`：按 race_id 回源 SP 结果页回填（该列只有 SP 页有，db 成绩页恒空） |
+| `--repair-sp` | SP 结果页回填：按 race_id **回源一次**，一次全取该页独有的列 —— `条件記号` 组 / `馬身` / `コース`（只补缺失，不覆盖）；加 `--include-preview` 连 `速览` 记录一起补（默认跳过） |
+
+> **为什么只有一个回填入口**：`条件記号` 组（RaceData02）、`馬身`（表格着差列）、`コース`（RaceData01 方向+段位）
+> 全部来自**同一张 SP 结果页**，逐列拆开就是把同一 URL 请求三次。故合成 `scripts/races/repair_sp.py`，
+> 一次 `sp_result.parse_page` 全取、缺哪列补哪列；旧 `--repair-course` / `--repair-marks` / `--repair-margin`
+> 保留为同义别名。脚本每 400 场落一次盘，断了重跑即续（幂等）。
+> 不补 通過/ペース/賞金（归 db 成绩页）；本賞金两侧都在同页解析阶梯，天然有值。
 | `--check [--fix]` | 数据一致性校验（+ 自动补跑修复）；含「数据体检」（乱码/覆盖率骤降/字段整批为空） |
 | `--ledger` | 只拉台账海外并入（本站 `ledger.url` 空 = 未启用） |
 | `--video` | 视频回放：抓 B 站 UP 主清单 → `data/video-map.json`（本站 `mid` 空 = 关闭；只在本地跑） |
