@@ -80437,3 +80437,30 @@
 {"ts": "2026-12-10 12:31:51", "script": "run_status.py", "host": "p.keibabook.co.jp", "path": "/db/uma/0988186/kanzen", "status": "200", "dur_s": 0.77, "retries": 1, "note": ""}
 {"ts": "2026-12-10 12:31:53", "script": "run_status.py", "host": "p.keibabook.co.jp", "path": "/db/uma/0991917/kanzen", "status": "200", "dur_s": 0.83, "retries": 1, "note": ""}
 {"ts": "2026-12-10 12:31:55", "script": "run_status.py", "host": "www.studbook.jp", "path": "/users/ja/SearchChichiShushiList", "status": "ERR", "dur_s": 0.67, "retries": 1, "note": "403 Client Error: Forbidden for url: https://www.studbook.jp/users/ja/SearchChic"}
+{"ts": "2026-12-11 06:19:56", "script": "fetch_day.py", "host": "race.netkeiba.com", "path": "/top/payback_list.html", "status": "ERR", "dur_s": 0.23, "retries": 1, "note": "400 Client Error: Bad Request for url: https://race.netkeiba.com/top/payback_lis"}
+{"ts": "2026-12-11 06:19:56", "script": "fetch_day.py", "host": "nar.netkeiba.com", "path": "/top/payback_list.html", "status": "200", "dur_s": 0.26, "retries": 1, "note": ""}
+{"ts": "2026-12-11 06:20:52", "script": "fetch_day.py", "host": "db.netkeiba.com", "path": "", "status": "BREAKER", "dur_s": 0, "retries": 0, "note": "连续 3 次被拒（403 / 空响应 400 / CDN 404）→ 本次运行熔断"}
+{"ts": "2026-12-11 06:21:42", "script": "fetch_day.py", "host": "db.netkeiba.com", "path": "/horse/result/2018106799/", "status": "ERR", "dur_s": 105.3, "retries": 4, "note": "403 Client Error: Forbidden for url: https://db.netkeiba.com/horse/result/201810"}
+{"ts": "2026-12-11 06:22:28", "script": "fetch_day.py", "host": "race.netkeiba.com", "path": "/top/payback_list.html", "status": "ERR", "dur_s": 0.21, "retries": 1, "note": "400 Client Error: Bad Request for url: https://race.netkeiba.com/top/payback_lis"}
+{"ts": "2026-12-11 06:22:28", "script": "fetch_day.py", "host": "nar.netkeiba.com", "path": "/top/payback_list.html", "status": "200", "dur_s": 0.3, "retries": 1, "note": ""}
+{"ts": "2026-12-11 06:22:28", "script": "fetch_day.py", "host": "nar.netkeiba.com", "path": "/top/payback_list.html", "status": "200", "dur_s": 0.34, "retries": 1, "note": ""}
+{"ts": "2026-12-11 06:22:29", "script": "fetch_day.py", "host": "nar.netkeiba.com", "path": "/top/payback_list.html", "status": "200", "dur_s": 0.27, "retries": 1, "note": ""}
+{"ts": "2026-12-11 06:22:29", "script": "fetch_day.py", "host": "nar.netkeiba.com", "path": "/top/payback_list.html", "status": "200", "dur_s": 0.3, "retries": 1, "note": ""}
+{"ts": "2026-12-11 06:22:30", "script": "fetch_day.py", "host": "nar.netkeiba.com", "path": "/top/payback_list.html", "status": "200", "dur_s": 0.64, "retries": 1, "note": ""}
+{"ts": "2026-12-11 06:22:30", "script": "fetch_day.py", "host": "nar.netkeiba.com", "path": "/race/result.html", "status": "200", "dur_s": 0.28, "retries": 1, "note": ""}
+{"ts": "2026-12-11 06:22:33", "script": "fetch_day.py", "host": "nar.netkeiba.com", "path": "/race/result.html", "status": "200", "dur_s": 0.2, "retries": 1, "note": ""}
+{"ts": "2026-12-11 06:22:36", "script": "fetch_day.py", "host": "nar.netkeiba.com", "path": "/race/result.html", "status": "200", "dur_s": 0.25, "retries": 1, "note": ""}
+{"ts": "2026-12-11 06:22:40", "script": "fetch_day.py", "host": "nar.netkeiba.com", "path": "/race/result.html", "status": "200", "dur_s": 0.21, "retries": 1, "note": ""}
+{"ts": "2026-12-11 06:22:43", "script": "fetch_day.py", "host": "nar.netkeiba.com", "path": "/race/result.html", "status": "200", "dur_s": 0.25, "retries": 1, "note": ""}
+{"ts": "2026-12-11 06:22:47", "script": "fetch_day.py", "host": "nar.netkeiba.com", "path": "/race/result.html", "status": "200", "dur_s": 0.26, "retries": 1, "note": ""}
+{"ts": "2026-12-11 06:22:50", "script": "fetch_day.py", "host": "nar.netkeiba.com", "path": "/race/result.html", "status": "200", "dur_s": 0.21, "retries": 1, "note": ""}
+{"ts": "2026-12-11 06:22:53", "script": "fetch_day.py", "host": "nar.netkeiba.com", "path": "/race/result.html", "status": "200", "dur_s": 0.25, "retries": 1, "note": ""}
+{"ts": "2026-12-11 06:22:56", "script": "fetch_day.py", "host": "nar.netkeiba.com", "path": "/race/result.html", "status": "200", "dur_s": 0.22, "retries": 1, "note": ""}
+{"ts": "2026-12-11 06:23:00", "script": "fetch_day.py", "host": "nar.netkeiba.com", "path": "/race/result.html", "status": "200", "dur_s": 0.27, "retries": 1, "note": ""}
+{"ts": "2026-12-11 06:23:04", "script": "fetch_day.py", "host": "nar.netkeiba.com", "path": "/race/result.html", "status": "200", "dur_s": 0.29, "retries": 1, "note": ""}
+{"ts": "2026-12-11 06:23:07", "script": "fetch_day.py", "host": "nar.netkeiba.com", "path": "/race/result.html", "status": "200", "dur_s": 0.26, "retries": 1, "note": ""}
+{"ts": "2026-12-11 06:23:11", "script": "fetch_day.py", "host": "nar.netkeiba.com", "path": "/race/result.html", "status": "200", "dur_s": 0.27, "retries": 1, "note": ""}
+{"ts": "2026-12-11 06:23:14", "script": "fetch_day.py", "host": "nar.netkeiba.com", "path": "/race/result.html", "status": "200", "dur_s": 0.25, "retries": 1, "note": ""}
+{"ts": "2026-12-11 06:23:17", "script": "fetch_day.py", "host": "nar.netkeiba.com", "path": "/race/result.html", "status": "200", "dur_s": 0.2, "retries": 1, "note": ""}
+{"ts": "2026-12-11 06:23:21", "script": "fetch_day.py", "host": "nar.netkeiba.com", "path": "/race/result.html", "status": "200", "dur_s": 0.33, "retries": 1, "note": ""}
+{"ts": "2026-12-11 06:23:24", "script": "fetch_day.py", "host": "nar.netkeiba.com", "path": "/race/result.html", "status": "200", "dur_s": 0.2, "retries": 1, "note": ""}
