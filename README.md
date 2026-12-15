@@ -137,9 +137,12 @@ python run_update.py <策略>
 > 保留为同义别名。脚本每 400 场落一次盘，断了重跑即续（幂等）。
 > 不补 通過/ペース/賞金（归 db 成绩页）；本賞金两侧都在同页解析阶梯，天然有值。
 | `--check [--fix]` | 数据一致性校验（+ 自动补跑修复）；含「数据体检」（乱码/覆盖率骤降/字段整批为空） |
+| `python scripts/check_nk.py [--full]` | **netkeiba 对账（本地，只依赖 netkeiba）**：默认按日跑 `db.netkeiba.com/race/list/YYYYMMDD/` 赛程表 → 赛果页，核对本站种马产驹有没有漏抓 / 结果不一致 / 未建档马（默认 **2026-12-01** 起，`--from/--to` 指定区间）；`--full [--to 2026-12-01]` 走马匹成绩页做全历史基线（`--horse 37` 可抽检）；`--refresh` 忽略缓存、`--cache-dir` 两站共用缓存省请求 |
 | `--ledger` | 只拉台账海外并入（本站 `ledger.url` 空 = 未启用） |
 | `--video` | 视频回放：抓 B 站 UP 主清单 → `data/video-map.json`（本站 `mid` 空 = 关闭；只在本地跑） |
 | `--ci [--year …]` | 基本+比赛+校验+派生+断言+git 提交（GitHub Actions 每日） |
+
+> `--check` 是**本站自洽**校验（basic 通算成績 vs races 文件）——两边一起没刷新时会一致地旧，发现不了漏抓（12-12 コニーアイランド事故）。`scripts/check_nk.py` 直接回源 netkeiba 补这个盲区（不依赖 racing-calendar 等兄弟仓）：目标线 = `config/sire.json` 种马产驹列表（`sire.netkeiba_id` × `progeny_years`）∪ 本站 `basic.nk_id`；漏抓 / 结果不一致 / 未建档马 → 退出码 1；速览未转正 / 无赛果表跳过只提示（⚠ 不计失败）。依赖 `requests/bs4/lxml`，用抓取管线同一个 Python 跑；解析缓存写 `data/_tmp/check_nk_cache/`（gitignore）。
 
 **真跑之前先冒烟**：`python scripts/smoke_fetch.py`（4~5 个请求、30 秒、只出报告不动数据）——判断上游（JBIS / netkeiba / studbook）今天还认不认这套脚本。抓取卡死判据 = **连续 20 分钟无输出**即整轮中止，没有总时长上限。
 

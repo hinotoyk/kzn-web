@@ -1,10 +1,10 @@
 {
  "meta": {
-  "generated_at": "2026-12-07T15:08:12",
+  "generated_at": "2026-12-15T17:26:46",
   "source": "basic.json + races/*.json + races_manual.json(比赛人工配图)",
   "stats": {
    "events": 83,
-   "horses": 50,
+   "horses": 51,
    "graded_wins": 73,
    "sire_wins": 3
   }
@@ -185,6 +185,38 @@
     "kg": "56kg",
     "bw": "476kg(+4)",
     "team": "騎手 吉田豊 ｜ 調教師 高橋文雅"
+   }
+  },
+  {
+   "date": "2020-01-26",
+   "type": "race",
+   "node": "first",
+   "horse": {
+    "id": 43,
+    "name": "ケヴィン",
+    "cn": ""
+   },
+   "photo": "",
+   "tags": [
+    {
+     "cat": "first",
+     "label": "L首胜",
+     "crown": true
+    }
+   ],
+   "race": {
+    "name": "若駒S",
+    "grade": "L",
+    "glabel": "L",
+    "gbadge": "listed",
+    "meta": "京都10R · 芝2000m · 良",
+    "time": "2:02.5",
+    "agari": "36.3",
+    "pop": "3番",
+    "num": "4番",
+    "kg": "56kg",
+    "bw": "484kg(-4)",
+    "team": "騎手 和田竜二 ｜ 調教師 長谷川浩大"
    }
   },
   {
@@ -403,38 +435,6 @@
     "kg": "54kg",
     "bw": "492kg(+4)",
     "team": "騎手 Ｃ．ルメール ｜ 調教師 木村哲也"
-   }
-  },
-  {
-   "date": "2021-01-16",
-   "type": "race",
-   "node": "first",
-   "horse": {
-    "id": 245,
-    "name": "ソングライン",
-    "cn": "前人足迹"
-   },
-   "photo": "../data/photos/202107010510-1.jpg",
-   "tags": [
-    {
-     "cat": "first",
-     "label": "L首胜",
-     "crown": true
-    }
-   ],
-   "race": {
-    "name": "紅梅S",
-    "grade": "L",
-    "glabel": "L",
-    "gbadge": "listed",
-    "meta": "中京10R · 芝1400m · 良",
-    "time": "1:20.6",
-    "agari": "35.3",
-    "pop": "1番",
-    "num": "6番",
-    "kg": "54kg",
-    "bw": "480kg(-2)",
-    "team": "騎手 Ｃ．ルメール ｜ 調教師 林徹"
    }
   },
   {
