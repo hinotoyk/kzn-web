@@ -40,7 +40,7 @@
 
 ## 技术栈
 
-- **前端**：Vite 多页构建 + Tailwind CSS v3（编译期），产物输出到仓库根 `dist/`；共享 JS 放 `front/public/`（Vite 原样拷贝），页面相对引用。
+- **前端**：Vite 8（Rolldown）多页构建 + Tailwind CSS v4（`@tailwindcss/postcss`，编译期），产物输出到仓库根 `dist/`；共享 JS 放 `front/public/`（Vite 原样拷贝），页面相对引用。
 - **数据**：全部 JSON 产物在仓库根 `data/`（`basic.json` + `pedigree/{id}.json` + `races/{id}.json` + `timeline.json` + `datechart.json` + `stats.json`），构建时复制为 `dist/data/`，前端经 `YJ_DATA.url()` 统一解析。
 - **数据管线**：Python（`scripts/`），JBIS 建档 → netkeiba/studbook 详情与成绩 → 合并回 `data/basic.json`；统一入口 `python run_update.py <策略>`。
 - **部署**：GitHub Pages（`dist/` 自包含数据副本），push main 时 CI 自动 `npm run build` 并发布。
