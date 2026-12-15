@@ -127,7 +127,7 @@ python run_update.py <策略>
 | `--horse 1,2,3` | 只处理指定 id 的马 |
 | `--races-force` | 全部马重抓成绩页（覆盖式重建） |
 | `--day 20261020[,..]` | 按天更新：SP 页当天落**速览**（只展示、不进统计）+ 旧速览转正式（db 记录整条替换，幂等）；可配 `--jra-only` / `--no-promote` / `--no-names` / `--from-db` |
-| `--day auto` | 漏赛日检测 + 快更：库内最新日付+1 逐日探测 netkeiba 到今天，赛日全扫（每日任务用这条，cron 延迟跨日不漏抓） |
+| `--day auto` | 漏赛日检测 + 快更：库内最新日付+1 逐日探测 netkeiba 到今天，赛日全扫；并固定回溯重扫昨天+今天（`fetch_day.AUTO_RESCAN_TAIL_DAYS`，幂等去重），防跑早了漏后几场（每日任务用这条，cron 延迟跨日不漏抓） |
 | `--promote [--days N]` | 只转正：把仍是 `速览: sp` 的记录抓一次成绩页 → merge **整条换成 db 记录**（平时由 `--day` 自动带上；`--fill` 为旧名仍可用） |
 | `--repair-sp` | SP 结果页回填：按 race_id **回源一次**，一次全取该页独有的列 —— `条件記号` 组 / `馬身` / `コース`（只补缺失，不覆盖）；加 `--include-preview` 连 `速览` 记录一起补（默认跳过） |
 
@@ -147,7 +147,7 @@ python run_update.py <策略>
 
 ## 维护与排障
 
-**日常三条线**（本仓启用 4 条 workflow，串联不抢文件）：`update-data` 每日 UTC 22:00 跑 `--ci`（有变化才 commit，末步 dispatch 部署）→ 串联 `status`（登録/抹消马簿）；`update-day` 每日北京 21:00 用 `--day auto` 漏赛日检测+快更（从库内最新日付+1 逐日探测到今天，赛日全扫；幂等，与全量互不覆盖）。视频回放未启用，**没有** `video-task`。
+**日常三条线**（本仓启用 4 条 workflow，串联不抢文件）：`update-data` 每日 UTC 22:00 跑 `--ci`（有变化才 commit，末步 dispatch 部署）→ 串联 `status`（登録/抹消马簿）；`update-day` 每日北京 21:00 用 `--day auto` 漏赛日检测+快更（从库内最新日付+1 逐日探测到今天，赛日全扫；窗口还固定回溯重扫昨天+今天，兜住「跑早了只抓到前几场」的残缺日——2026-12-15 阪神JF 缺席事故后补；幂等，与全量互不覆盖）。视频回放未启用，**没有** `video-task`。
 
 手动触发 `update-day`（Actions → update-day → Run workflow）三个入参：`dates`（逗号分隔多天，留空 = auto）、`jra_only`、`min_age`。**`min_age` 是速览记录转正的等待天数**：留空 = 2 天（`日付 ≤ 今天−2`）；db 已收录时填 `1` 可提前一天把速览换成 db 记录。
 
@@ -171,7 +171,7 @@ python run_update.py <策略>
 | 编辑台打不开 / 403 | `site.repo` 与 PAT 所属仓库不一致（双站防串是故意的） |
 | 访客数不涨 | 本仓 `site.domains` 为空 = 统计整体关闭（预期），要开就先填域名并在 GoatCounter 注册 |
 | 某匹马数据一直缺 | `python run_update.py --horse <id>` 定向跑；再看 `data/fetch_log.jsonl` 里该 host 的状态码 |
-| 最新比赛日期停在几天前 | `python run_update.py --day auto` 补扫漏掉的赛日；根因多为 GitHub cron 延迟跨日（2026-11-25 事故，auto 已兜住） |
+| 最新比赛日期停在几天前 / 某赛日只抓到前几场 | `python run_update.py --day auto` 补扫漏掉的赛日（窗口固定回溯重扫昨天+今天）；根因多为 GitHub cron 延迟跨日（2026-11-25 事故）或当天跑早了只枚举到已完赛的前几场（2026-12-15 阪神JF 事故，auto 已兜住） |
 | 当天赛果有比赛但「统计/时间线/日期图」没算进去 | 正常：`--day` 先用 SP 页落的是**速览记录**（`速览: "sp"`，列表里有「速览」徽章），只展示、不进任何派生；db 成绩页收录后由 `--promote`（`--day` 每天自动带一次）**整条替换**成正式记录，此时才进统计 |
 | 全量跑到一半被掐断 | 日志出现 `✗ [步骤] 判为卡死（连续 1200s 无输出）` → 站点假死/请求挂住（看 `fetch_log.jsonl` 该 host 的状态码与 dur）；整轮退出是**有意的**：不完整缓存不许合并提交 |
 | 抓完发现马名乱码/整批空 | 先跑 `python scripts/smoke_fetch.py`（4~5 个请求，30 秒）判断是解码/跳转/结构哪一处变了；再看 `--check` 报告「数据体检」段 |
@@ -182,7 +182,7 @@ python run_update.py <策略>
 ## 部署
 
 - **GitHub Actions**：push main 时 `.github/workflows/deploy.yml` 自动 `npm run build`，把仓库根（含 `dist/` + `data/`）发布为 Pages 站点根，访问 `https://<user>.github.io/<repo>/dist/index.html`。
-- **数据自动更新**：`.github/workflows/update-data.yml` 每天 UTC 22:00 跑 `--ci`（数据仓库模式，跑完有变化自动 commit+push），也可手动触发选策略；`update-day.yml` 每天北京时间 21:00 跑 `--day auto`（漏赛日检测：库内最新日付+1 逐日探测到今天，赛日全扫——GitHub cron 延迟跨日也不会漏抓）；`status.yml` 在 update-data 成功后串联跑登録状態任务（抹消/去向）。
+- **数据自动更新**：`.github/workflows/update-data.yml` 每天 UTC 22:00 跑 `--ci`（数据仓库模式，跑完有变化自动 commit+push），也可手动触发选策略；`update-day.yml` 每天北京时间 21:00 跑 `--day auto`（漏赛日检测：库内最新日付+1 逐日探测到今天，赛日全扫，且固定回溯重扫昨天+今天——GitHub cron 延迟跨日也不会漏抓，跑早了漏后几场次日也会补齐）；`status.yml` 在 update-data 成功后串联跑登録状態任务（抹消/去向）。
 - 前置：Settings → Pages → Source 选 **GitHub Actions**；Settings → Actions → Workflow permissions 勾选读写。
 
 ## 文档导航
