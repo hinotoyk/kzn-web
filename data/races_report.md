@@ -1,15 +1,15 @@
 # 竞赛更新报告
 
-- 生成时间: 2026-12-15 17:26:45
-- 详情更新: 3 匹 · 通算成績变化: 3 匹
-- 新增成绩记录: 13 条 · 台账海外新增: 0 条 · force 全量回填: 0 匹
-- 速览记录（速览=sp）：db 版本已替换 0 条 · 仍在库 13 条（只展示、不进统计）
+- 生成时间: 2026-12-15 10:37:21
+- 详情更新: 0 匹 · 通算成績变化: 0 匹
+- 新增成绩记录: 2 条 · 台账海外新增: 0 条 · force 全量回填: 0 匹
+- 速览记录（速览=sp）：db 版本已替换 2 条 · 仍在库 13 条（只展示、不进统计）
 - 収得賞金计算: 1217 匹 · 収得缺本賞金: 0 场
 - 性別_当前 派生（官方登录 ≠ 逐场）: 21 匹 · 人工维护覆盖: 0 匹
 - 比赛人工编辑表: 0 匹（增 0 · 改 0 · 删 0）
 - 通算成績 逐场推导 ≠ netkeiba 展示值: 26 匹
 - 主勝鞍 非空: 449 匹（派生精选，规则见 SCHEMA §1）
-- 抓取失败: 0 匹
+- 抓取失败: 11 匹
 
 ## 通算成績 逐场推导 ≠ netkeiba 展示值（差值 = netkeiba 未收录的场次，多为海外台账）
 
@@ -67,5 +67,19 @@
 | スマッシュスルー | 牡 | セ |
 | マイネルオデーサ | 牡 | セ |
 | サマーナジュム | セ | 牡 |
+
+## 抓取失败
+
+- グッドフェイス: races: 403 Client Error: Forbidden for url: https://db.netkeiba.com/horse/result/2019106852/
+- リビアングラス: races: db.netkeiba.com 本次运行已熔断（连续被拒 4 次），跳过请求：https://db.netkeiba.com/horse/result/2020105633/
+- クーアフュルスト: races: db.netkeiba.com 本次运行已熔断（连续被拒 4 次），跳过请求：https://db.netkeiba.com/horse/result/2021104949/
+- ツマヤ: races: db.netkeiba.com 本次运行已熔断（连续被拒 4 次），跳过请求：https://db.netkeiba.com/horse/result/2021102707/
+- ペンナヴェローチェ: races: db.netkeiba.com 本次运行已熔断（连续被拒 4 次），跳过请求：https://db.netkeiba.com/horse/result/2021104092/
+- リンクアームズ: races: db.netkeiba.com 本次运行已熔断（连续被拒 4 次），跳过请求：https://db.netkeiba.com/horse/result/2021100128/
+- リトルスカーレット: races: db.netkeiba.com 本次运行已熔断（连续被拒 4 次），跳过请求：https://db.netkeiba.com/horse/result/2022104779/
+- ウェイクフィールド: races: db.netkeiba.com 本次运行已熔断（连续被拒 4 次），跳过请求：https://db.netkeiba.com/horse/result/2023103500/
+- フジサン: races: db.netkeiba.com 本次运行已熔断（连续被拒 4 次），跳过请求：https://db.netkeiba.com/horse/result/2023105006/
+- ホワイトオーキッド: races: db.netkeiba.com 本次运行已熔断（连续被拒 4 次），跳过请求：https://db.netkeiba.com/horse/result/2023102615/
+- マカレイ: races: db.netkeiba.com 本次运行已熔断（连续被拒 4 次），跳过请求：https://db.netkeiba.com/horse/result/2023107148/
 
 - 缓存: 已删除
