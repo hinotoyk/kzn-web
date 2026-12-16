@@ -1,6 +1,6 @@
 {
  "meta": {
-  "generated_at": "2026-12-15T17:26:46",
+  "generated_at": "2026-12-16T11:32:41",
   "source": "basic.json + races/*.json + races_manual.json(比赛人工配图)",
   "stats": {
    "events": 83,
@@ -1563,7 +1563,7 @@
    "horse": {
     "id": 771,
     "name": "ダノンフェアレディ",
-    "cn": ""
+    "cn": "野田淑女"
    },
    "photo": "",
    "tags": [
