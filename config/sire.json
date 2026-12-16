@@ -25,7 +25,8 @@
     "domains": [],
     "cross_site": {
       "jbis_rank": "https://hinotoyk.github.io/jbis-sire-rank-history/",
-      "racing_calendar": "https://hinotoyk.github.io/racing-calendar/"
+      "racing_calendar": "https://hinotoyk.github.io/racing-calendar/",
+      "maming_tongyi": "https://hinotoyk.github.io/maming-tongyi/"
     }
   },
   "ledger": { "url": "" }
