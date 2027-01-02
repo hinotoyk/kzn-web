@@ -1,8 +1,3 @@
-{"ts": "2026-11-02 22:04:00", "script": "fetch_day.py", "host": "race.netkeiba.com", "path": "/top/payback_list.html", "status": "ERR", "dur_s": 0.18, "retries": 1, "note": "400 Client Error: Bad Request for url: https://race.netkeiba.com/top/payback_lis"}
-{"ts": "2026-11-02 22:04:01", "script": "fetch_day.py", "host": "nar.netkeiba.com", "path": "/top/payback_list.html", "status": "200", "dur_s": 0.52, "retries": 1, "note": ""}
-{"ts": "2026-11-02 22:04:01", "script": "fetch_day.py", "host": "nar.netkeiba.com", "path": "/top/payback_list.html", "status": "200", "dur_s": 0.31, "retries": 1, "note": ""}
-{"ts": "2026-11-02 22:04:01", "script": "fetch_day.py", "host": "nar.netkeiba.com", "path": "/top/payback_list.html", "status": "200", "dur_s": 0.21, "retries": 1, "note": ""}
-{"ts": "2026-11-02 22:04:02", "script": "fetch_day.py", "host": "nar.netkeiba.com", "path": "/top/payback_list.html", "status": "200", "dur_s": 0.31, "retries": 1, "note": ""}
 {"ts": "2026-11-03 03:08:37", "script": "build_registry.py", "host": "www.jbis.or.jp", "path": "/horse/0001120570/sire/progeny/", "status": "200", "dur_s": 2.89, "retries": 1, "note": ""}
 {"ts": "2026-11-03 03:08:53", "script": "build_registry.py", "host": "www.jbis.or.jp", "path": "/horse/0001120570/sire/progeny/", "status": "200", "dur_s": 13.86, "retries": 1, "note": ""}
 {"ts": "2026-11-03 03:08:56", "script": "build_registry.py", "host": "www.jbis.or.jp", "path": "/horse/0001120570/sire/progeny/", "status": "200", "dur_s": 2.67, "retries": 1, "note": ""}
@@ -83539,3 +83534,27 @@
 {"ts": "2027-01-01 20:45:57", "script": "fetch_day.py", "host": "nar.netkeiba.com", "path": "/top/payback_list.html", "status": "200", "dur_s": 0.23, "retries": 1, "note": ""}
 {"ts": "2027-01-01 20:45:57", "script": "fetch_day.py", "host": "db.netkeiba.com", "path": "/jockey/result/recent/a03e2/", "status": "200", "dur_s": 0.54, "retries": 1, "note": ""}
 {"ts": "2027-01-01 20:46:04", "script": "fetch_day.py", "host": "db.netkeiba.com", "path": "/trainer/result/recent/05785/", "status": "200", "dur_s": 0.51, "retries": 1, "note": ""}
+{"ts": "2027-01-02 02:19:28", "script": "build_registry.py", "host": "www.jbis.or.jp", "path": "/horse/0001120570/sire/progeny/", "status": "200", "dur_s": 8.95, "retries": 1, "note": ""}
+{"ts": "2027-01-02 02:19:33", "script": "build_registry.py", "host": "www.jbis.or.jp", "path": "/horse/0001120570/sire/progeny/", "status": "200", "dur_s": 3.25, "retries": 1, "note": ""}
+{"ts": "2027-01-02 02:19:36", "script": "build_registry.py", "host": "www.jbis.or.jp", "path": "/horse/0001120570/sire/progeny/", "status": "200", "dur_s": 3.49, "retries": 1, "note": ""}
+{"ts": "2027-01-02 02:19:40", "script": "build_registry.py", "host": "www.jbis.or.jp", "path": "/horse/0001120570/sire/progeny/", "status": "200", "dur_s": 1.77, "retries": 1, "note": ""}
+{"ts": "2027-01-02 02:19:46", "script": "build_registry.py", "host": "www.jbis.or.jp", "path": "/horse/0001120570/sire/progeny/", "status": "200", "dur_s": 6.44, "retries": 1, "note": ""}
+{"ts": "2027-01-02 02:19:49", "script": "build_registry.py", "host": "www.jbis.or.jp", "path": "/horse/0001120570/sire/progeny/", "status": "200", "dur_s": 1.59, "retries": 1, "note": ""}
+{"ts": "2027-01-02 02:19:52", "script": "build_registry.py", "host": "www.jbis.or.jp", "path": "/horse/0001120570/sire/progeny/", "status": "200", "dur_s": 2.75, "retries": 1, "note": ""}
+{"ts": "2027-01-02 02:19:55", "script": "build_registry.py", "host": "www.jbis.or.jp", "path": "/horse/0001120570/sire/progeny/", "status": "200", "dur_s": 1.57, "retries": 1, "note": ""}
+{"ts": "2027-01-02 02:19:58", "script": "build_registry.py", "host": "www.jbis.or.jp", "path": "/horse/0001120570/sire/progeny/", "status": "200", "dur_s": 3.01, "retries": 1, "note": ""}
+{"ts": "2027-01-02 02:20:05", "script": "build_registry.py", "host": "www.jbis.or.jp", "path": "/horse/0001120570/sire/progeny/", "status": "200", "dur_s": 5.39, "retries": 1, "note": ""}
+{"ts": "2027-01-02 02:20:13", "script": "build_registry.py", "host": "www.jbis.or.jp", "path": "/horse/0001120570/sire/progeny/", "status": "200", "dur_s": 8.38, "retries": 1, "note": ""}
+{"ts": "2027-01-02 02:20:20", "script": "build_registry.py", "host": "www.jbis.or.jp", "path": "/horse/0001120570/sire/progeny/", "status": "200", "dur_s": 4.97, "retries": 1, "note": ""}
+{"ts": "2027-01-02 02:20:24", "script": "build_registry.py", "host": "www.jbis.or.jp", "path": "/horse/0001120570/sire/progeny/", "status": "200", "dur_s": 3.81, "retries": 1, "note": ""}
+{"ts": "2027-01-02 02:20:28", "script": "build_registry.py", "host": "www.jbis.or.jp", "path": "/horse/0001120570/sire/progeny/", "status": "200", "dur_s": 2.56, "retries": 1, "note": ""}
+{"ts": "2027-01-02 02:20:32", "script": "build_registry.py", "host": "www.jbis.or.jp", "path": "/horse/0001120570/sire/progeny/", "status": "200", "dur_s": 3.84, "retries": 1, "note": ""}
+{"ts": "2027-01-02 02:20:35", "script": "build_registry.py", "host": "www.jbis.or.jp", "path": "/horse/0001120570/sire/progeny/", "status": "200", "dur_s": 1.51, "retries": 1, "note": ""}
+{"ts": "2027-01-02 02:20:37", "script": "build_registry.py", "host": "www.jbis.or.jp", "path": "/horse/0001120570/sire/progeny/", "status": "200", "dur_s": 1.74, "retries": 1, "note": ""}
+{"ts": "2027-01-02 02:20:41", "script": "build_registry.py", "host": "www.jbis.or.jp", "path": "/horse/0001120570/sire/progeny/", "status": "200", "dur_s": 2.04, "retries": 1, "note": ""}
+{"ts": "2027-01-02 02:21:36", "script": "fetch_nk_id.py", "host": "db.netkeiba.com", "path": "", "status": "BREAKER", "dur_s": 0, "retries": 0, "note": "连续 3 次被拒（403 / 空响应 400 / CDN 404）→ 本次运行熔断"}
+{"ts": "2027-01-02 02:21:37", "script": "fetch_studbook.py", "host": "www.studbook.jp", "path": "", "status": "BREAKER", "dur_s": 0, "retries": 0, "note": "连续 3 次被拒（403 / 空响应 400 / CDN 404）→ 本次运行熔断"}
+{"ts": "2027-01-02 02:22:27", "script": "fetch_nk_id.py", "host": "db.netkeiba.com", "path": "/horse/list.html", "status": "ERR", "dur_s": 105.38, "retries": 4, "note": "403 Client Error: Forbidden for url: https://db.netkeiba.com/horse/list.html?sir"}
+{"ts": "2027-01-02 02:22:27", "script": "fetch_studbook.py", "host": "www.studbook.jp", "path": "/users/ja/SearchBameiList", "status": "ERR", "dur_s": 106.01, "retries": 4, "note": "403 Client Error: Forbidden for url: https://www.studbook.jp/users/ja/SearchBame"}
+{"ts": "2027-01-02 02:23:23", "script": "fetch_detail.py", "host": "db.netkeiba.com", "path": "", "status": "BREAKER", "dur_s": 0, "retries": 0, "note": "连续 3 次被拒（403 / 空响应 400 / CDN 404）→ 本次运行熔断"}
+{"ts": "2027-01-02 02:24:13", "script": "fetch_detail.py", "host": "db.netkeiba.com", "path": "/horse/2017103367/", "status": "ERR", "dur_s": 105.3, "retries": 4, "note": "403 Client Error: Forbidden for url: https://db.netkeiba.com/horse/2017103367/"}
